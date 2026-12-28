@@ -1,10 +1,30 @@
-# 0xSecGui — Personal Cybersecurity Website
+# 0xSecGui — Personal Matrix Portfolio
 
-A personal portfolio and link hub for Guilherme Silva, built with plain HTML, CSS and JavaScript.
+A terminal-inspired personal portfolio for Guilherme Silva, built with plain HTML, CSS and JavaScript. It features a Matrix-style animated canvas, an interactive command terminal, categorized technologies, learning areas, selected projects and social links.
 
-**Tagline:** `4r3 y0u s3cur3?`
 
-## Project files
+## Live identity and contact links
+
+- **GitHub:** [github.com/0xsecgui](https://github.com/0xsecgui)
+- **LinkedIn:** [linkedin.com/in/oguilhermes](https://www.linkedin.com/in/oguilhermes/)
+- **Instagram:** [@0xsecgui](https://www.instagram.com/0xsecgui/)
+- **Cyber Community:** [cybercommunity0x.lovable.app](https://cybercommunity0x.lovable.app/)
+- **Link Hub:** [lp0xsecgui.lovable.app](https://lp0xsecgui.lovable.app/)
+
+## Site sections
+
+1. Profile and introduction
+2. Professional strengths
+3. Areas of interest: Ethical Hacking, Cyber Forensics, CTI, OSINT, Blue Team and DFIR
+4. Stack & tools, grouped by category
+5. Current learning
+6. Education
+7. Selected projects
+8. Contact and social links
+
+No GitHub statistics or Spotify widget are included by design.
+
+## Project structure
 
 ```text
 0xsecgui.github.io/
@@ -13,60 +33,48 @@ A personal portfolio and link hub for Guilherme Silva, built with plain HTML, CS
 ├── index.html
 ├── style.css
 ├── script.js
+├── PROFILE_README.md
 └── README.md
 ```
 
-Keep these names and paths unchanged. `index.html` must remain in the repository root for GitHub Pages to find the website.
-
-## Features
-
-- Animated Matrix-style background with an on/off control.
-- Interactive terminal with commands: `help`, `about`, `strengths`, `focus`, `learning`, `stack`, `projects`, `socials`, `slogan` and `clear`.
-- Personal introduction, professional strengths, areas of interest and current learning topics.
-- Tools grouped into categories.
-- Project cards with status labels only. No external project links are included.
-- Social links for LinkedIn, Instagram and GitHub.
-- Responsive layout and reduced-motion support.
-- No external libraries, fonts or runtime dependencies.
-
-## Project visibility
-
-Cyber Community by 0xSecGui is shown as **Projeto em andamento**.
-
-Road to Root is shown as **Em breve**.
-
-Neither project card contains an external destination. This website itself is the central page for professional and social links.
+`PROFILE_README.md` is a separate profile README draft. Copy its contents into the `README.md` file of the special public repository named `0xsecgui/0xsecgui`. The root `README.md` in this project documents the website itself.
 
 ## Preview locally
 
-You can open `index.html` directly in a browser. For a more reliable local preview, use Visual Studio Code with the Live Server extension and open `index.html` with Live Server.
+1. Download or clone this repository.
+2. Open the folder in Visual Studio Code.
+3. Open `index.html` with the Live Server extension, or double-click it to open it in a browser.
+4. Try terminal commands: `help`, `about`, `strengths`, `focus`, `stack`, `learning`, `projects`, `socials`, `slogan` and `clear`.
 
-## Publish with GitHub Pages
+No build step, package manager or backend is required.
 
-1. Create a repository named `0xsecgui.github.io` under the `0xsecgui` account.
-2. Upload the contents of this folder to the repository root. Do not upload an extra enclosing folder.
-3. Make the repository public when you are ready to publish (GitHub Free requires a public repository for GitHub Pages).
-4. Open **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select branch `main` and folder `/(root)`, then save.
-7. Check the Pages deployment in the repository's **Actions** tab.
+## Configuration
 
-The expected website address is:
+LinkedIn and Instagram are already configured in `script.js`:
 
-`https://0xsecgui.github.io/`
+```js
+const SITE_CONFIG = {
+  linkedin: "https://www.linkedin.com/in/oguilhermes/",
+  instagram: "https://www.instagram.com/0xsecgui/",
+  email: "YOUR-EMAIL@example.com"
+};
+```
 
-## Updating social links
+Replace the email placeholder only when you want to publish a contact email. The email card remains inactive until a valid address is configured.
 
-The social links are set in `index.html`:
+## Deploy with GitHub Pages
 
-- LinkedIn: `https://www.linkedin.com/in/oguilhermes/`
-- Instagram: `https://www.instagram.com/0xsecgui/`
-- GitHub: `https://github.com/0xsecgui`
+1. Create a repository named `0xsecgui.github.io` under the `0xsecgui` GitHub account.
+2. Upload the **contents** of this folder to the repository root.
+3. Review the files and confirm that no secrets, tokens or private information are included.
+4. When ready to publish, make the repository public (GitHub Free requires a public repository for GitHub Pages).
+5. Open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
+6. Save and wait for the deployment to complete. The site address will be `https://0xsecgui.github.io/`.
 
-## Editing project status
+## Accessibility and privacy
 
-Project cards are in the `#projects` section of `index.html`. Keep the cards as non-clickable `<article>` elements unless a project is ready for public release and you explicitly want to add a destination link.
-
-## Accessibility and motion
-
-The Matrix background can be disabled using the control in the top navigation. The site also respects the operating system's `prefers-reduced-motion` setting.
+- Matrix animation respects `prefers-reduced-motion` and can be switched off.
+- The layout adapts to mobile screens.
+- Terminal commands are rendered as text, not HTML.
+- No analytics, tracking scripts, GitHub statistics or Spotify integration are included.
+- Review all content and links before publishing.

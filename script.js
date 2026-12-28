@@ -108,7 +108,6 @@
       "stack      — tools grouped by category",
       "projects   — current project statuses",
       "socials    — contact links",
-      "slogan     — personal motto",
       "clear      — clear terminal output"
     ],
     about: [
@@ -162,22 +161,160 @@
     output.scrollTop = output.scrollHeight;
   }
 
-  function runCommand(rawCommand) {
-    const command = rawCommand.trim().toLowerCase();
-    if (!command || !output) return;
-    appendTerminalLine(`root@0xsecgui:~$ ${rawCommand}`, "command-echo");
+  function showInterfaceSequence() {
+    // Hidden, client-side visual sequence. It is intentionally absent from help.
+    try {
+      if (sessionStorage.getItem("ui-sequence-v1") === "1") {
+        appendTerminalLine("Sequence already viewed in this session.", "output-muted");
+        return;
+      }
+      sessionStorage.setItem("ui-sequence-v1", "1");
+    } catch (_) { /* Continue if session storage is unavailable. */ }
 
+    const overlay = document.createElement("section");
+    overlay.className = "fx-layer";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Interface sequence");
+
+    const panel = document.createElement("div");
+    panel.className = "fx-frame";
+    const close = document.createElement("button");
+    close.className = "fx-dismiss";
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "Close interface");
+    const status = document.createElement("p");
+    status.className = "fx-state";
+    status.textContent = "// INCOMING TRANSMISSION";
+    const title = document.createElement("h2");
+    title.className = "fx-heading";
+    title.textContent = "UNAUTHORIZED CURIOSITY DETECTED";
+    const messages = document.createElement("div");
+    messages.className = "fx-log";
+    const skull = document.createElement("div");
+    skull.className = "fx-mark glitch";
+    skull.setAttribute("role", "img");
+    skull.setAttribute("aria-label", "Original 0xSecGui pixel skull");
+
+    const skullFrameA = document.createElement("pre");
+    skullFrameA.className = "fx-skull-frame fx-skull-a";
+    skullFrameA.textContent = String.raw`             .-""""""""-.
+          .-'  .-""""-.  '-.
+        .'    /  .--.  \    '.
+       /     |  /    \  |     \
+      ;      | |  0x  | |      ;
+      |      |  \____/  |      |
+      |   .--'          '--.   |
+      |  /   .--.    .--.   \  |
+      | |   /####\  /####\   | |
+      | |  |######||######|  | |
+      | |   \####/  \####/   | |
+      |  \      .----.      /  |
+      ;   '.___/ .--. \__.'   ;
+       \       .'    '.       /
+        '.__.-'  /\  '-.__.'
+             ___/  \___
+           .'  _    _  '.
+          /___/ |__| \___\
+          | |  | || |  | |
+          |_|__|_||_|__|_|`;
+
+    const skullFrameB = document.createElement("pre");
+    skullFrameB.className = "fx-skull-frame fx-skull-b";
+    skullFrameB.textContent = String.raw`             .-""""""""-.
+          .-'  .-""""-.  '-.
+        .'    /  .--.  \    '.
+       /     |  /    \  |     \
+      ;      | |  0x  | |      ;
+      |      |  \____/  |      |
+      |   .--'          '--.   |
+      |  /   .--.    .--.   \  |
+      | |   /@@@@\  /@@@@\   | |
+      | |  |@@@@@@||@@@@@@|  | |
+      | |   \@@@@/  \@@@@/   | |
+      |  \      .----.      /  |
+      ;   '.___/ .--. \__.'   ;
+       \       .'    '.       /
+        '.__.-'  /\  '-.__.'
+             ___/  \___
+           .'  _    _  '.
+          /___/ |__| \___\
+          | |  | || |  | |
+          |_|__|_||_|__|_|`;
+    skull.append(skullFrameA, skullFrameB);
+    const legends = document.createElement("p");
+    legends.className = "fx-archive";
+    legends.textContent = "ELLIOT ALDERSON // KEVIN MITNICK // THE ONES WHO QUESTIONED THE SYSTEM";
+    const access = document.createElement("div");
+    access.className = "fx-clearance";
+    access.textContent = "ACCESS GRANTED  /  CLASSIFICATION: 0xSECGUI  /  CLEARANCE LEVEL: ROOT";
+    const footer = document.createElement("p");
+    footer.className = "fx-signature";
+    footer.textContent = "NOT EVERYONE FINDS THE WAY IN.\nWELCOME, FRIEND.";
+    panel.append(close, status, title, messages, skull, legends, access, footer);
+    overlay.appendChild(panel);
+    document.body.appendChild(overlay);
+
+    const sequence = [
+      "A trace has been detected...",
+      "Checking identity................ [UNKNOWN]",
+      "Looking for a way in............ [FOUND]",
+      "You were not supposed to find this."
+    ];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timerIds = [];
+    const dismiss = () => {
+      timerIds.forEach(clearTimeout);
+      overlay.classList.add("fx-hide");
+      window.setTimeout(() => overlay.remove(), reduced ? 0 : 350);
+      document.removeEventListener("keydown", onEscape);
+    };
+    const onEscape = (event) => { if (event.key === "Escape") dismiss(); };
+    close.addEventListener("click", dismiss);
+    document.addEventListener("keydown", onEscape);
+    overlay.addEventListener("click", (event) => { if (event.target === overlay) dismiss(); });
+
+    sequence.forEach((line, index) => {
+      const id = window.setTimeout(() => {
+        const item = document.createElement("p");
+        item.textContent = "> " + line;
+        messages.appendChild(item);
+      }, reduced ? 0 : 650 * (index + 1));
+      timerIds.push(id);
+    });
+    const revealId = window.setTimeout(() => overlay.classList.add("fx-active"), reduced ? 0 : 3400);
+    timerIds.push(revealId);
+    const autoCloseId = window.setTimeout(dismiss, reduced ? 9000 : 11500);
+    timerIds.push(autoCloseId);
+    close.focus();
+  }
+
+  function runCommand(rawCommand) {
+    if (!output) return;
+    // Check the special input before the standard command allowlist.
+    // Exact match only: case, spaces, punctuation and spelling must match.
+    if (rawCommand === ["4r3", "y0u", "s3cur3?"].join(" ")) {
+      appendTerminalLine("root@0xsecgui:~$ ***************", "command-echo");
+      showInterfaceSequence();
+      return;
+    }
+    // This is a closed, client-side demo: accept one exact allowlisted word only.
+    // No shell, eval, network request, SQL, or dynamic code execution exists here.
+    const command = String(rawCommand || "").trim().toLowerCase();
+    const allowedCommands = new Set([...Object.keys(commandResponses), "clear"]);
+    if (!/^[a-z]{1,24}$/.test(command) || !allowedCommands.has(command)) {
+      appendTerminalLine("Only the listed demo commands are available. Type help to see them.", "output-error");
+      return;
+    }
+
+    appendTerminalLine(`root@0xsecgui:~$ ${command}`, "command-echo");
     if (command === "clear") {
       output.replaceChildren();
       return;
     }
 
-    const response = commandResponses[command];
-    if (!response) {
-      appendTerminalLine(`Command not found: ${command}. Type "help" to see available commands.`, "output-error");
-      return;
-    }
-    response.forEach((line) => appendTerminalLine(line));
+    commandResponses[command].forEach((line) => appendTerminalLine(line));
   }
 
   if (form && input) {
@@ -195,4 +332,24 @@
       if (input) input.focus();
     });
   });
+
+  // Basic image and page-save deterrents (not DRM; the image remains publicly accessible).
+  const profilePhoto = document.querySelector(".hero-photo");
+  if (profilePhoto) {
+    profilePhoto.addEventListener("contextmenu", (event) => event.preventDefault());
+    profilePhoto.addEventListener("dragstart", (event) => event.preventDefault());
+  }
+
+  // Discourage common save-page / view-source shortcuts. This cannot prevent
+  // screenshots, browser developer tools, caches, or direct network access.
+  document.addEventListener("keydown", (event) => {
+    const key = event.key.toLowerCase();
+    const modifier = event.ctrlKey || event.metaKey;
+    const savePage = modifier && (key === "s" || (event.shiftKey && key === "s"));
+    const viewSource = modifier && key === "u";
+    if (savePage || viewSource) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
 })();
