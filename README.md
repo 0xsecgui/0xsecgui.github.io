@@ -54,7 +54,7 @@ LinkedIn and Instagram are already configured in `script.js`:
 const SITE_CONFIG = {
   linkedin: "https://www.linkedin.com/in/oguilhermes/",
   instagram: "https://www.instagram.com/0xsecgui/",
-  email: "YOUR-EMAIL@example.com"
+  email: "oguilhermes@proton.me"
 };
 ```
 
