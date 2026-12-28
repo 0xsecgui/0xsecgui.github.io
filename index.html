@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050907">
+  <meta name="description" content="Guilherme Silva — IT Support professional with a growing focus on Cybersecurity. Ethical Hacking, Cyber Forensics, CTI and OSINT.">
+  <meta property="og:title" content="0xSecGui | IT Support × Cybersecurity">
+  <meta property="og:description" content="IT Support professional with a growing focus on Cybersecurity. 4r3 y0u s3cur3?">
+  <meta property="og:type" content="website">
+  <title>0xSecGui | IT Support × Cybersecurity</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="0xSecGui home">
+        <span class="brand-mark">0x</span>
+        <span class="brand-name">SECGUI<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#focus">Focus</a>
+        <a href="#stack">Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#connect">Connect</a>
+      </nav>
+      <button class="matrix-toggle" id="matrix-toggle" type="button" aria-pressed="true">
+        <span class="toggle-indicator" aria-hidden="true"></span>
+        <span id="matrix-toggle-label">MATRIX ON</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero section-grid" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-pulse"></span> PERSONAL CYBERSECURITY SPACE <span class="eyebrow-separator">//</span> PORTUGAL</p>
+          <h1 id="hero-title">Guilherme<br><span class="accent-text">Silva</span></h1>
+          <p class="hero-role">IT SUPPORT <span>×</span> CYBERSECURITY</p>
+          <p class="hero-bio">IT Support professional with a growing focus on Cybersecurity.</p>
+          <div class="hero-tags" aria-label="Professional interests">
+            <span>Ethical Hacking</span>
+            <span>Cyber Forensics</span>
+            <span>CTI</span>
+            <span>OSINT</span>
+          </div>
+          <p class="hero-slogan">4r3 y0u s3cur3<span>?</span></p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#connect">Connect with me <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <aside class="terminal-card" aria-label="Interactive terminal">
+          <div class="terminal-topbar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="terminal-window-title">guest@0xsecgui: ~</span>
+            <span class="terminal-lock" aria-hidden="true">⌑</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-welcome">
+              <p class="terminal-muted">0xSecGui interactive shell</p>
+              <p>Type <span class="terminal-green">help</span> to explore available commands.</p>
+            </div>
+            <div class="terminal-output" id="terminal-output" aria-live="polite">
+              <p><span class="prompt">root@0xsecgui:~$</span> help</p>
+              <p class="output-line">Available: about, strengths, focus, learning, stack, projects, socials, clear</p>
+            </div>
+            <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+              <label class="prompt" for="terminal-input">root@0xsecgui:~$</label>
+              <input id="terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" aria-label="Enter terminal command" placeholder="type a command...">
+              <span class="cursor-block" aria-hidden="true"></span>
+            </form>
+            <div class="terminal-hint">TRY: <button type="button" class="command-shortcut" data-command="about">about</button><button type="button" class="command-shortcut" data-command="stack">stack</button><button type="button" class="command-shortcut" data-command="projects">projects</button></div>
+          </div>
+        </aside>
+        <div class="hero-scroll" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
+      </section>
+
+      <section class="content-section" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="section-index">01 / PROFILE</p>
+          <h2 id="about-title">About <span class="accent-text">me</span></h2>
+          <p class="section-intro">A little about my path, mindset and what drives me.</p>
+        </div>
+        <div class="about-layout">
+          <div class="about-panel panel">
+            <p class="mono-label">root@0xsecgui:~$ cat about.txt</p>
+            <p>My professional journey combines hands-on IT experience, technical troubleshooting and continuous development in information security.</p>
+            <p>I'm interested in understanding how systems work, investigating security challenges and developing practical solutions. I use this space to document what I learn, experiment with technologies and build projects along the way.</p>
+            <p class="about-signoff"><span class="accent-text">//</span> Learn continuously. Build independently. Share knowledge.</p>
+          </div>
+          <div class="strengths-panel">
+            <p class="mono-label">02 / CORE STRENGTHS</p>
+            <div class="strength-item"><span class="strength-icon">01</span><div><h3>IT troubleshooting</h3><p>Technical diagnosis, problem-solving and end-user support.</p></div></div>
+            <div class="strength-item"><span class="strength-icon">02</span><div><h3>Analytical thinking</h3><p>Investigation, critical thinking and attention to detail.</p></div></div>
+            <div class="strength-item"><span class="strength-icon">03</span><div><h3>Technical documentation</h3><p>Organizing knowledge, documenting findings and sharing experiences.</p></div></div>
+            <div class="strength-item"><span class="strength-icon">04</span><div><h3>Continuous learning</h3><p>Hands-on practice, independent research and technical development.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="focus" aria-labelledby="focus-title">
+        <div class="section-heading">
+          <p class="section-index">03 / DIRECTION</p>
+          <h2 id="focus-title">Areas of <span class="accent-text">interest</span></h2>
+          <p class="section-intro">Fields I explore and want to keep developing in.</p>
+        </div>
+        <div class="interest-grid">
+          <article class="interest-card panel"><span class="card-code">A01</span><div class="line-icon">&gt;_</div><h3>Ethical Hacking</h3><p>Understanding vulnerabilities and testing security in controlled environments.</p></article>
+          <article class="interest-card panel"><span class="card-code">A02</span><div class="line-icon">[ ]</div><h3>Cyber Forensics</h3><p>Digital evidence, forensic investigation and incident analysis.</p></article>
+          <article class="interest-card panel"><span class="card-code">A03</span><div class="line-icon">⌁</div><h3>CTI &amp; OSINT</h3><p>Open-source research, threat intelligence and information analysis.</p></article>
+          <article class="interest-card panel"><span class="card-code">A04</span><div class="line-icon">⌖</div><h3>Blue Team &amp; DFIR</h3><p>Detection, monitoring, defense and incident response fundamentals.</p></article>
+        </div>
+      </section>
+
+      <section class="content-section focus-section" aria-labelledby="learning-title">
+        <div class="section-heading">
+          <p class="section-index">04 / CURRENT DEVELOPMENT</p>
+          <h2 id="learning-title">Current <span class="accent-text">focus</span></h2>
+          <p class="section-intro">Topics I'm studying, practising or strengthening.</p>
+        </div>
+        <div class="focus-layout">
+          <div class="focus-list panel">
+            <div class="focus-row"><span class="focus-bullet"></span><span>IT Support &amp; troubleshooting</span><small>FOUNDATION</small></div>
+            <div class="focus-row"><span class="focus-bullet"></span><span>Networking &amp; infrastructure</span><small>FOUNDATION</small></div>
+            <div class="focus-row"><span class="focus-bullet"></span><span>Windows, Linux &amp; Active Directory fundamentals</span><small>LEARNING</small></div>
+            <div class="focus-row"><span class="focus-bullet"></span><span>Digital forensics &amp; incident investigation</span><small>LEARNING</small></div>
+            <div class="focus-row"><span class="focus-bullet"></span><span>Blue Team, SOC &amp; security monitoring</span><small>LEARNING</small></div>
+            <div class="focus-row"><span class="focus-bullet"></span><span>Python &amp; PowerShell automation</span><small>PRACTICE</small></div>
+          </div>
+          <aside class="education-card panel">
+            <p class="mono-label">EDUCATION</p>
+            <div class="education-mark">FIAP</div>
+            <h3>Cybersecurity</h3>
+            <p>Ethical Hacking · Cyber Forensics · DevSecOps</p>
+            <div class="education-rule"></div>
+            <p class="education-note">Academic learning complemented by independent study, technical labs and practical projects.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content-section" id="stack" aria-labelledby="stack-title">
+        <div class="section-heading">
+          <p class="section-index">05 / TOOLBOX</p>
+          <h2 id="stack-title">Stack &amp; <span class="accent-text">tools</span></h2>
+          <p class="section-intro">Technologies grouped by area. This is a learning and working toolbox, not a proficiency ranking.</p>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card panel"><div class="tool-card-head"><span class="tool-symbol">01</span><h3>Operating systems</h3></div><div class="tool-tags"><span>Windows</span><span>Linux</span><span>Kali Linux</span></div></article>
+          <article class="tool-card panel"><div class="tool-card-head"><span class="tool-symbol">02</span><h3>Security &amp; forensics</h3></div><div class="tool-tags"><span>Wireshark</span><span>Autopsy</span><span>Volatility</span><span>Sysmon</span></div></article>
+          <article class="tool-card panel"><div class="tool-card-head"><span class="tool-symbol">03</span><h3>Scripting &amp; automation</h3></div><div class="tool-tags"><span>Python</span><span>PowerShell</span></div></article>
+          <article class="tool-card panel"><div class="tool-card-head"><span class="tool-symbol">04</span><h3>Web &amp; version control</h3></div><div class="tool-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span><span>GitHub</span></div></article>
+        </div>
+        <p class="small-disclaimer">Tools and topics reflect technologies I use or explore through professional activities and practical labs. Experience and proficiency vary by topic.</p>
+      </section>
+
+      <section class="content-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <p class="section-index">06 / WORK IN PROGRESS</p>
+          <h2 id="projects-title">Selected <span class="accent-text">projects</span></h2>
+          <p class="section-intro">A look at initiatives I'm developing. Public project links will be added when they are ready for release.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card panel">
+            <div class="project-topline"><span class="project-id">PROJECT_001</span><span class="status-pill status-progress"><i></i> Projeto em andamento</span></div>
+            <div class="project-emblem emblem-community" aria-hidden="true"><span>0x</span><b>COMMUNITY</b></div>
+            <h3>Cyber Community by 0xSecGui</h3>
+            <p>An independent cybersecurity community focused on learning, collaboration and knowledge sharing.</p>
+            <div class="project-bottom"><span>COMMUNITY</span><span>IN DEVELOPMENT</span></div>
+          </article>
+          <article class="project-card panel">
+            <div class="project-topline"><span class="project-id">PROJECT_002</span><span class="status-pill status-soon"><i></i> Em breve</span></div>
+            <div class="project-emblem emblem-root" aria-hidden="true"><span>&gt;_</span><b>ROAD TO ROOT</b></div>
+            <h3>Road to Root</h3>
+            <p>A gamified cybersecurity learning journey built around practical challenges, progression and continuous development.</p>
+            <div class="project-bottom"><span>CYBER LEARNING</span><span>COMING SOON</span></div>
+          </article>
+        </div>
+        <p class="projects-note"><span class="accent-text">//</span> More projects and technical write-ups will appear here as they are ready to be shared.</p>
+      </section>
+
+      <section class="content-section connect-section" id="connect" aria-labelledby="connect-title">
+        <div class="section-heading">
+          <p class="section-index">07 / ESTABLISH CONNECTION</p>
+          <h2 id="connect-title">Let's <span class="accent-text">connect</span></h2>
+          <p class="section-intro">Find me across these platforms.</p>
+        </div>
+        <div class="social-grid">
+          <a class="social-card panel" href="https://www.linkedin.com/in/oguilhermes/" target="_blank" rel="noopener noreferrer"><span class="social-icon">in</span><span class="social-copy"><b>LinkedIn</b><small>Professional profile</small></span><span class="social-arrow">↗</span></a>
+          <a class="social-card panel" href="https://www.instagram.com/0xsecgui/" target="_blank" rel="noopener noreferrer"><span class="social-icon social-instagram">◎</span><span class="social-copy"><b>Instagram</b><small>@0xsecgui</small></span><span class="social-arrow">↗</span></a>
+          <a class="social-card panel" href="https://github.com/0xsecgui" target="_blank" rel="noopener noreferrer"><span class="social-icon social-github">⌘</span><span class="social-copy"><b>GitHub</b><small>Code &amp; projects</small></span><span class="social-arrow">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><span class="brand-mark">0x</span><span>SECGUI</span></div>
+      <p class="footer-slogan">4r3 y0u s3cur3<span>?</span></p>
+      <p class="footer-meta">BUILT WITH CURIOSITY <span>//</span> PORTUGAL <span>//</span> <span id="current-year"></span></p>
+      <a class="back-to-top" href="#home">BACK TO TOP ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
