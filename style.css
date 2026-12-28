@@ -584,3 +584,89 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .fx-layer, .fx-log p, .fx-clearance, .fx-signature { animation: none !important; transition: none !important; }
 }
+
+/* 0xSecGui project cards: achievement, academic work and community links */
+.projects-grid-four {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.project-card > p { flex: 0 0 auto; }
+.project-card .project-bottom { margin-top: auto; }
+.project-actions { display: flex; margin-top: 15px; }
+.project-action {
+  width: 100%;
+  min-height: 41px;
+  padding: 0 11px;
+  font-size: .61rem;
+  letter-spacing: .045em;
+  text-align: center;
+}
+.emblem-hackathon span { font-size: 2.8rem; letter-spacing: -.06em; }
+.emblem-hackathon b { color: var(--green-bright); }
+.project-card-featured { border-color: rgba(92,255,145,.29); }
+.community-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 13px;
+}
+.community-groups span {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  color: #b7d7c0;
+  background: rgba(9,28,15,.55);
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .04em;
+}
+@media (max-width: 440px) {
+  .projects-grid-four { grid-template-columns: 1fr; }
+}
+
+
+.emblem-hackathon span { font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: -.045em; }
+
+
+/* 0xSecGui active WhatsApp Hub card (separate from projects in development) */
+.community-hub-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 18px;
+  padding: 25px;
+  border-color: rgba(92,255,145,.28);
+  background: linear-gradient(110deg, rgba(9,28,15,.88), rgba(4,12,7,.94));
+}
+.community-hub-copy { min-width: 0; max-width: 760px; }
+.community-hub-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: .61rem;
+  letter-spacing: .12em;
+}
+.community-hub-card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+.community-hub-card p:not(.community-hub-kicker) {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.community-hub-card .community-groups { margin-top: 14px; }
+.community-hub-action { flex: 0 0 218px; width: 218px; min-height: 46px; }
+
+@media (max-width: 700px) {
+  .community-hub-card { align-items: stretch; flex-direction: column; gap: 20px; padding: 21px; }
+  .community-hub-action { width: 100%; flex: 0 0 auto; }
+}

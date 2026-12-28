@@ -104,7 +104,7 @@
       "about      — profile and background",
       "strengths  — professional strengths",
       "focus      — areas of interest",
-      "learning   — current learning topics",
+      "learning   — current development",
       "stack      — tools grouped by category",
       "projects   — current project statuses",
       "socials    — contact links",
@@ -139,10 +139,18 @@
       "Tools and proficiency vary by topic."
     ],
     projects: [
-      "PROJECT_001 | Cyber Community by 0xSecGui",
-      "Status: Projeto em andamento", "",
-      "PROJECT_002 | Road to Root", "Status: Em breve",
-      "Project links will be added when they are ready for public release."
+      "ACHIEVEMENT_001 | Hackathon Cybertech — 1st Edition",
+      "24 HOURS | 1ST PLACE — Cybertech Acceleration",
+      "Project: youth awareness about social engineering and digital footprints",
+      "LinkedIn: linkedin.com/feed/update/urn:li:activity:7314918651512410112/", "",
+      "ACADEMIC | FIAP × CEAP — Web Security Assessment", "",
+      "PROJECT_002 | Cyber Community by 0xSecGui",
+      "Status: PROJECT IN PROGRESS — website in development", "",
+      "PROJECT_003 | Road to Root",
+      "Status: PROJECT IN PROGRESS", "",
+      "ACTIVE COMMUNITY HUB | WhatsApp",
+      "Invite: chat.whatsapp.com/LB60Lf5uogp6tPzUpwjVvC",
+      "Groups: News | Vagas | Comunidade | Conexões"
     ],
     socials: [
       "LINKEDIN: linkedin.com/in/oguilhermes/",
