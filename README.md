@@ -8,8 +8,6 @@ A terminal-inspired personal portfolio for Guilherme Silva, built with plain HTM
 - **GitHub:** [github.com/0xsecgui](https://github.com/0xsecgui)
 - **LinkedIn:** [linkedin.com/in/oguilhermes](https://www.linkedin.com/in/oguilhermes/)
 - **Instagram:** [@0xsecgui](https://www.instagram.com/0xsecgui/)
-- **Cyber Community:** [cybercommunity0x.lovable.app](https://cybercommunity0x.lovable.app/)
-- **Link Hub:** [lp0xsecgui.lovable.app](https://lp0xsecgui.lovable.app/)
 
 ## Site sections
 
