@@ -574,33 +574,13 @@ h1 {
 .fx-heading { margin: 20px 0; color: #e8f1eb; font: 700 clamp(1.05rem, 3.2vw, 1.65rem)/1.3 var(--mono); letter-spacing: .06em; text-shadow: 0 0 18px rgba(92,255,145,.35); }
 .fx-log { min-height: 112px; margin: 24px auto 10px; color: var(--green); text-align: left; width: fit-content; max-width: 100%; font-size: .82rem; }
 .fx-log p { margin: 8px 0; animation: fx-line-in .3s ease both; }
-.fx-mark {
-  position: relative; width: min(100%, 560px); min-height: 340px; margin: 18px auto;
-  display: grid; place-items: center; overflow: hidden; color: var(--green-bright);
-  text-shadow: 0 0 8px rgba(34,197,94,.8), 0 0 22px rgba(0,200,83,.38);
-  opacity: 0; transform: scale(.9); transition: opacity .7s ease, transform .7s ease;
-}
-.fx-active .fx-mark { opacity: 1; transform: scale(1); }
-.fx-skull-frame {
-  grid-area: 1 / 1; margin: 0; white-space: pre; overflow: visible;
-  font: 700 clamp(7px, 1.55vw, 12px)/1.12 var(--mono);
-  letter-spacing: 0; color: var(--green-bright);
-}
-.fx-skull-b { opacity: 0; animation: fx-skull-flicker 2.4s steps(1, end) infinite; }
-.fx-mark.glitch { animation: fx-distort 3.2s steps(2, end) infinite; }
-@keyframes fx-skull-flicker {
-  0%, 46%, 52%, 100% { opacity: 0; }
-  48%, 50% { opacity: .9; }
-}
-.fx-archive { margin: 22px 0; color: #9aa99e; font-size: .65rem; line-height: 1.8; letter-spacing: .08em; opacity: 0; transition: opacity .8s ease; }
-.fx-active .fx-archive, .fx-active .fx-clearance, .fx-active .fx-signature { opacity: 1; }
+.fx-active .fx-clearance, .fx-active .fx-signature { opacity: 1; }
 .fx-clearance { margin: 22px 0; padding: 14px 10px; border: 1px solid rgba(92,255,145,.42); color: var(--green-bright); font-size: clamp(.62rem, 1.8vw, .8rem); line-height: 1.7; letter-spacing: .06em; opacity: 0; transition: opacity .8s ease .25s; }
 .fx-signature { white-space: pre-line; color: #e8f1eb; font-size: .78rem; line-height: 1.9; letter-spacing: .12em; opacity: 0; transition: opacity .8s ease .45s; }
 .fx-hide { animation: fx-leave .3s ease both; }
 @keyframes fx-enter { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fx-leave { to { opacity: 0; } }
 @keyframes fx-line-in { from { opacity: 0; transform: translateX(-5px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes fx-distort { 0%, 92%, 100% { transform: translate(0); } 94% { transform: translate(2px, -1px); } 96% { transform: translate(-2px, 1px); } 98% { transform: translate(1px, 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .fx-layer, .fx-log p, .fx-mark, .fx-skull-b, .fx-archive, .fx-clearance, .fx-signature { animation: none !important; transition: none !important; }
+  .fx-layer, .fx-log p, .fx-clearance, .fx-signature { animation: none !important; transition: none !important; }
 }

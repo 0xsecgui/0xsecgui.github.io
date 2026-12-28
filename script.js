@@ -192,67 +192,13 @@
     title.textContent = "UNAUTHORIZED CURIOSITY DETECTED";
     const messages = document.createElement("div");
     messages.className = "fx-log";
-    const skull = document.createElement("div");
-    skull.className = "fx-mark glitch";
-    skull.setAttribute("role", "img");
-    skull.setAttribute("aria-label", "Original 0xSecGui pixel skull");
-
-    const skullFrameA = document.createElement("pre");
-    skullFrameA.className = "fx-skull-frame fx-skull-a";
-    skullFrameA.textContent = String.raw`             .-""""""""-.
-          .-'  .-""""-.  '-.
-        .'    /  .--.  \    '.
-       /     |  /    \  |     \
-      ;      | |  0x  | |      ;
-      |      |  \____/  |      |
-      |   .--'          '--.   |
-      |  /   .--.    .--.   \  |
-      | |   /####\  /####\   | |
-      | |  |######||######|  | |
-      | |   \####/  \####/   | |
-      |  \      .----.      /  |
-      ;   '.___/ .--. \__.'   ;
-       \       .'    '.       /
-        '.__.-'  /\  '-.__.'
-             ___/  \___
-           .'  _    _  '.
-          /___/ |__| \___\
-          | |  | || |  | |
-          |_|__|_||_|__|_|`;
-
-    const skullFrameB = document.createElement("pre");
-    skullFrameB.className = "fx-skull-frame fx-skull-b";
-    skullFrameB.textContent = String.raw`             .-""""""""-.
-          .-'  .-""""-.  '-.
-        .'    /  .--.  \    '.
-       /     |  /    \  |     \
-      ;      | |  0x  | |      ;
-      |      |  \____/  |      |
-      |   .--'          '--.   |
-      |  /   .--.    .--.   \  |
-      | |   /@@@@\  /@@@@\   | |
-      | |  |@@@@@@||@@@@@@|  | |
-      | |   \@@@@/  \@@@@/   | |
-      |  \      .----.      /  |
-      ;   '.___/ .--. \__.'   ;
-       \       .'    '.       /
-        '.__.-'  /\  '-.__.'
-             ___/  \___
-           .'  _    _  '.
-          /___/ |__| \___\
-          | |  | || |  | |
-          |_|__|_||_|__|_|`;
-    skull.append(skullFrameA, skullFrameB);
-    const legends = document.createElement("p");
-    legends.className = "fx-archive";
-    legends.textContent = "ELLIOT ALDERSON // KEVIN MITNICK // THE ONES WHO QUESTIONED THE SYSTEM";
     const access = document.createElement("div");
     access.className = "fx-clearance";
     access.textContent = "ACCESS GRANTED  /  CLASSIFICATION: 0xSECGUI  /  CLEARANCE LEVEL: ROOT";
     const footer = document.createElement("p");
     footer.className = "fx-signature";
     footer.textContent = "NOT EVERYONE FINDS THE WAY IN.\nWELCOME, FRIEND.";
-    panel.append(close, status, title, messages, skull, legends, access, footer);
+    panel.append(close, status, title, messages, access, footer);
     overlay.appendChild(panel);
     document.body.appendChild(overlay);
 
